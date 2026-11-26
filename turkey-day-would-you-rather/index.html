@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Turkey Day Would You Rather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF6E5;
+    --bg-warm:#FFEFD0;
+    --card:#FFFFFF;
+    --card-soft:#FFF1D6;
+    --ink:#4A2A14;
+    --ink-soft:#7A4A22;
+    --amber:#F2A007;
+    --amber-dark:#D97E06;
+    --orange:#E85D1F;
+    --orange-dark:#C94A12;
+    --cranberry:#B4232E;
+    --cranberry-dark:#931A24;
+    --green:#3E7C2B;
+    --green-bg:#E6F2D9;
+    --line:#F0D9AE;
+    --shadow:0 10px 0 rgba(74,42,20,.10), 0 18px 30px rgba(74,42,20,.12);
+    --radius:24px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#2A180E;
+      --bg-warm:#3A2110;
+      --card:#3E2716;
+      --card-soft:#4A2E18;
+      --ink:#FFF3DC;
+      --ink-soft:#F2C98A;
+      --line:#5C3A1E;
+      --green-bg:#2E4420;
+      --shadow:0 10px 0 rgba(0,0,0,.25), 0 18px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Nunito", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, var(--bg-warm), transparent 60%),
+      radial-gradient(800px 500px at 110% 0%, #FFE3B3, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background: radial-gradient(900px 500px at 15% -10%, #4A2A12, transparent 60%), var(--bg)}
+  }
+  button{font-family:inherit; cursor:pointer}
+  button, [role="button"]{min-height:44px}
+
+  .wrap{
+    max-width:680px;
+    margin:0 auto;
+    padding:18px 16px 36px;
+    padding-left:max(16px, env(safe-area-inset-left));
+    padding-right:max(16px, env(safe-area-inset-right));
+  }
+
+  .leaf-row{
+    display:flex; justify-content:center; gap:10px;
+    font-size:26px; line-height:1; padding:6px 0 2px;
+    user-select:none;
+  }
+  .leaf-row span{display:inline-block}
+  @media (prefers-reduced-motion: no-preference){
+    .leaf-row span{animation:bob 2.6s ease-in-out infinite}
+    .leaf-row span:nth-child(2){animation-delay:.25s}
+    .leaf-row span:nth-child(3){animation-delay:.5s}
+    .leaf-row span:nth-child(4){animation-delay:.75s}
+    .leaf-row span:nth-child(5){animation-delay:1s}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+  }
+
+  .screen{display:none}
+  .screen.active{display:block}
+  @media (prefers-reduced-motion: no-preference){
+    .screen.active{animation:popIn .28s ease both}
+    @keyframes popIn{from{opacity:0; transform:translateY(8px) scale(.99)}to{opacity:1; transform:none}}
+  }
+
+  /* START */
+  .hero{
+    text-align:center;
+    padding:18px 8px 6px;
+  }
+  .hero-emoji{font-size:76px; line-height:1; display:block; margin-bottom:8px}
+  h1{
+    font-family:"Fredoka", "Nunito", sans-serif;
+    font-weight:700;
+    font-size:clamp(38px, 9vw, 56px);
+    line-height:.95;
+    margin:6px 0 10px;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  h1 .accent{color:var(--orange)}
+  h1 .accent2{color:var(--cranberry)}
+  .tagline{
+    font-size:clamp(19px, 5vw, 23px);
+    font-weight:800;
+    color:var(--ink-soft);
+    margin:0 auto 8px;
+    max-width:420px;
+    line-height:1.35;
+  }
+  .how{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+    margin:18px auto 22px; max-width:480px;
+  }
+  .how-chip{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:999px;
+    padding:9px 14px;
+    font-weight:900; font-size:15px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .btn-big{
+    display:block; width:100%; max-width:420px; margin:0 auto;
+    border:none; border-radius:999px;
+    padding:20px 22px;
+    font-family:"Fredoka", sans-serif; font-weight:700;
+    font-size:26px; letter-spacing:.01em;
+    color:#fff;
+    background:linear-gradient(180deg, var(--orange), var(--orange-dark));
+    box-shadow:0 8px 0 #8F3408, 0 16px 28px rgba(201,74,18,.28);
+    transition:transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  .btn-big:active{transform:translateY(5px); box-shadow:0 3px 0 #8F3408, 0 8px 16px rgba(201,74,18,.25)}
+  .btn-big:focus-visible, .choice:focus-visible, .btn-next:focus-visible{outline:4px solid var(--amber); outline-offset:3px}
+  .btn-amber{background:linear-gradient(180deg, #FFB51F, var(--amber-dark)); box-shadow:0 8px 0 #9A5F02, 0 16px 28px rgba(217,126,6,.28); color:#3A2003}
+  .btn-amber:active{box-shadow:0 3px 0 #9A5F02, 0 8px 16px rgba(217,126,6,.25)}
+  .btn-cranberry{background:linear-gradient(180deg, #D63A46, var(--cranberry-dark)); box-shadow:0 8px 0 #6E1119, 0 16px 28px rgba(180,35,46,.28)}
+  .btn-cranberry:active{box-shadow:0 3px 0 #6E1119, 0 8px 16px rgba(180,35,46,.25)}
+  .fine{ text-align:center; color:var(--ink-soft); font-weight:700; font-size:15px; margin-top:16px}
+
+  /* PROGRESS */
+  .progress{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:18px;
+    padding:12px 14px;
+    box-shadow:0 4px 0 rgba(74,42,20,.06);
+    margin-bottom:14px;
+  }
+  .progress-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    font-weight:900; font-size:16px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--card-soft); border:2px solid var(--line);
+    padding:6px 11px; border-radius:999px; font-size:15px;
+  }
+  .pill.matches{background:#FFF0C2; border-color:#F2C14E; color:#6B4200}
+  @media (prefers-color-scheme: dark){ .pill.matches{color:#FFE9A8; background:#4A3510; border-color:#7A5A12} }
+  .bar{height:12px; background:var(--card-soft); border:2px solid var(--line); border-radius:999px; margin-top:10px; overflow:hidden}
+  .bar-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--amber), var(--orange)); border-radius:999px; transition:width .35s ease}
+
+  /* TURN + QUESTION */
+  .turn{
+    text-align:center;
+    border-radius:18px;
+    padding:13px 14px;
+    font-family:"Fredoka", sans-serif; font-weight:600;
+    font-size:clamp(20px, 5.5vw, 25px);
+    margin-bottom:14px;
+    border:2.5px dashed transparent;
+  }
+  .turn.dad{background:#FFF0C2; border-color:#E8B93E; color:#6B4200}
+  .turn.kid{background:#FFE1D6; border-color:var(--orange); color:#7A2E08}
+  .turn.reveal-match{background:var(--green-bg); border-color:var(--green); color:var(--green); border-style:solid}
+  .turn.reveal-diff{background:#FDE8E9; border-color:var(--cranberry); color:var(--cranberry); border-style:solid}
+  @media (prefers-color-scheme: dark){
+    .turn.dad{color:#FFE9A8; background:#4A3510}
+    .turn.kid{color:#FFC9B0; background:#4A2412}
+    .turn.reveal-diff{color:#FFB3B9; background:#4A161B}
+    .turn.reveal-match{color:#BFE8A8}
+  }
+  .turn small{display:block; font-family:"Nunito",sans-serif; font-weight:800; font-size:15px; margin-top:3px; opacity:.9}
+
+  .question{
+    text-align:center;
+    font-family:"Fredoka", sans-serif; font-weight:600;
+    font-size:15px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft); margin:2px 0 12px;
+  }
+
+  .choices{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:560px){ .choices{grid-template-columns:1fr 1fr} .or-badge{grid-column:1/-1} }
+  .choice{
+    appearance:none; text-align:left;
+    background:var(--card);
+    border:3px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px 18px;
+    min-height:132px;
+    display:flex; gap:14px; align-items:flex-start;
+    box-shadow:0 6px 0 rgba(74,42,20,.08);
+    transition:transform .1s ease, border-color .15s ease, background .15s ease;
+    width:100%;
+  }
+  .choice:active{transform:scale(.985)}
+  .choice:hover{border-color:var(--amber)}
+  .choice .emoji{font-size:46px; line-height:1; flex:0 0 auto; margin-top:2px}
+  .choice .text{font-size:clamp(20px, 5.2vw, 24px); font-weight:900; line-height:1.25; color:var(--ink)}
+  .choice .who{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap}
+  .who-tag{font-size:13px; font-weight:900; padding:5px 9px; border-radius:999px; display:none; align-items:center; gap:4px}
+  .who-tag.dad{background:#FFF0C2; color:#6B4200; border:1.5px solid #E8B93E}
+  .who-tag.kid{background:#FFE1D6; color:#7A2E08; border:1.5px solid var(--orange)}
+  @media (prefers-color-scheme: dark){
+    .who-tag.dad{color:#FFE9A8} .who-tag.kid{color:#FFC9B0}
+  }
+  .choice.picked-dad{border-color:#E8B93E; background:#FFFBEB}
+  .choice.picked-kid{border-color:var(--orange); background:#FFF4EE}
+  .choice.picked-both{border-color:var(--green); background:var(--green-bg)}
+  .choice.dim{opacity:.55}
+  @media (prefers-color-scheme: dark){
+    .choice.picked-dad{background:#3E2E10} .choice.picked-kid{background:#3E2112}
+  }
+  .choice.show-tags .who-tag.on{display:inline-flex}
+  .or-badge{
+    text-align:center; font-family:"Fredoka",sans-serif; font-weight:700;
+    color:var(--ink-soft); font-size:18px; letter-spacing:.08em;
+    margin:-2px 0;
+  }
+  @media (min-width:560px){ .or-badge{order:0} }
+
+  /* Passing overlay message */
+  .pass-note{
+    display:none; text-align:center; background:var(--card); border:2px solid var(--line);
+    border-radius:18px; padding:16px; margin-bottom:14px;
+  }
+  .pass-note.show{display:block}
+  .pass-note strong{font-family:"Fredoka",sans-serif; font-size:21px; display:block; margin-bottom:4px}
+  .pass-note p{margin:0; font-weight:700; color:var(--ink-soft)}
+
+  /* Reveal */
+  .reveal{display:none; margin-top:18px; text-align:center}
+  .reveal.show{display:block}
+  @media (prefers-reduced-motion: no-preference){
+    .reveal.show{animation:popIn .3s ease both}
+  }
+  .reveal h2{
+    font-family:"Fredoka",sans-serif; font-weight:700;
+    font-size:clamp(36px, 9vw, 48px); margin:4px 0 4px; line-height:1;
+  }
+  .reveal h2.match{color:var(--green)}
+  .reveal h2.diff{color:var(--cranberry)}
+  .reveal .line{font-size:19px; font-weight:800; color:var(--ink-soft); margin:0 0 6px; line-height:1.4}
+  .reveal .score-line{font-size:17px; font-weight:900; margin:8px 0 16px}
+  .btn-next{
+    display:block; width:100%; max-width:420px; margin:0 auto;
+    border:none; border-radius:999px; padding:18px 20px;
+    font-family:"Fredoka",sans-serif; font-weight:700; font-size:23px; color:#fff;
+    background:linear-gradient(180deg, var(--cranberry), var(--cranberry-dark));
+    box-shadow:0 7px 0 #6E1119, 0 14px 24px rgba(180,35,46,.25);
+  }
+  .btn-next:active{transform:translateY(4px); box-shadow:0 3px 0 #6E1119}
+
+  /* END */
+  .end-card{
+    background:var(--card); border:2.5px solid var(--line); border-radius:28px;
+    padding:28px 20px 24px; text-align:center; box-shadow:var(--shadow);
+  }
+  .end-emoji{font-size:78px; line-height:1; display:block}
+  .end-card h2{
+    font-family:"Fredoka",sans-serif; font-weight:700;
+    font-size:clamp(38px, 9vw, 52px); margin:10px 0 6px; line-height:1; color:var(--orange);
+  }
+  .end-score{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--card-soft); border:2px solid var(--line); border-radius:999px;
+    padding:9px 16px; font-weight:900; font-size:18px; margin:8px 0 12px;
+  }
+  .end-msg{font-size:19px; font-weight:800; color:var(--ink-soft); line-height:1.45; max-width:420px; margin:0 auto 22px}
+  .mini-matches{display:flex; justify-content:center; gap:5px; flex-wrap:wrap; margin:0 0 20px; font-size:20px}
+  footer{text-align:center; color:var(--ink-soft); font-weight:700; font-size:13px; margin-top:22px; opacity:.85}
+
+  /* Confetti emojis */
+  .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50}
+  .confetti span{position:absolute; top:-40px; font-size:28px; will-change:transform, opacity}
+  @media (prefers-reduced-motion: no-preference){
+    .confetti span{animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(320deg); opacity:.9}}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .confetti{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="leaf-row" aria-hidden="true"><span>🍂</span><span>🦃</span><span>🍁</span><span>🥧</span><span>🎃</span></div>
+
+  <!-- START -->
+  <section id="screen-start" class="screen active" aria-label="Start">
+    <div class="hero">
+      <span class="hero-emoji" aria-hidden="true">🦃</span>
+      <h1>Turkey Day<br><span class="accent">Would You</span> <span class="accent2">Rather?</span></h1>
+      <p class="tagline">Dad picks. Kid picks. See if you match.</p>
+      <div class="how" aria-hidden="true">
+        <span class="how-chip">👨 Dad goes first</span>
+        <span class="how-chip">👧 Kid goes next</span>
+        <span class="how-chip">⭐ 12 silly rounds</span>
+      </div>
+      <button id="btn-start" class="btn-big" type="button">▶&nbsp; Start Playing</button>
+      <p class="fine">No wrong answers. Just giggles. 🍂</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <div class="progress" aria-live="polite">
+      <div class="progress-top">
+        <span class="pill" id="round-pill">🦃 Round 1 of 12</span>
+        <span class="pill matches" id="match-pill">⭐ Matches: 0</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="bar"><div class="bar-fill" id="bar-fill"></div></div>
+    </div>
+
+    <div class="pass-note" id="pass-note">
+      <strong>🤫 Shh… Dad's pick is locked in!</strong>
+      <p>Pass the phone to the kid. No peeking!</p>
+    </div>
+
+    <div class="turn dad" id="turn-banner" role="status">
+      <span id="turn-title">👨 Dad's turn!</span>
+      <small id="turn-sub">Tap the one YOU would pick.</small>
+    </div>
+
+    <p class="question">Would you rather…</p>
+
+    <div class="choices" id="choices">
+      <button class="choice" id="choice-a" type="button">
+        <span class="emoji" id="emoji-a" aria-hidden="true">🍗</span>
+        <span>
+          <span class="text" id="text-a"></span>
+          <span class="who" aria-hidden="true">
+            <span class="who-tag dad" id="tag-a-dad">👨 Dad</span>
+            <span class="who-tag kid" id="tag-a-kid">👧 Kid</span>
+          </span>
+        </span>
+      </button>
+      <div class="or-badge" aria-hidden="true">— OR —</div>
+      <button class="choice" id="choice-b" type="button">
+        <span class="emoji" id="emoji-b" aria-hidden="true">🥔</span>
+        <span>
+          <span class="text" id="text-b"></span>
+          <span class="who" aria-hidden="true">
+            <span class="who-tag dad" id="tag-b-dad">👨 Dad</span>
+            <span class="who-tag kid" id="tag-b-kid">👧 Kid</span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="reveal" id="reveal" aria-live="polite">
+      <h2 id="reveal-title">MATCH!</h2>
+      <p class="line" id="reveal-line"></p>
+      <p class="score-line" id="reveal-score"></p>
+      <button id="btn-next" class="btn-next" type="button">Next ➜</button>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen" aria-label="Results">
+    <div class="end-card">
+      <span class="end-emoji" id="end-emoji" aria-hidden="true">🦃</span>
+      <h2 id="end-title">Turkey Twins!</h2>
+      <div class="end-score" id="end-score">⭐ You matched 0 out of 12</div>
+      <div class="mini-matches" id="mini-matches" aria-hidden="true"></div>
+      <p class="end-msg" id="end-msg"></p>
+      <button id="btn-again" class="btn-big btn-amber" type="button">🔀&nbsp; Play Again</button>
+      <p class="fine">Questions shuffle every time. New game, new giggles!</p>
+    </div>
+  </section>
+
+  <footer>🍁 Happy Thanksgiving! 🥧</footer>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var QUESTIONS = [
+    { a:{e:"🍗", t:"Eat only turkey legs for a week"}, b:{e:"🥔", t:"Eat only mashed potatoes for a week"} },
+    { a:{e:"🦃", t:"Have a pet turkey that follows you everywhere"}, b:{e:"🎃", t:"Have a pumpkin that talks back"} },
+    { a:{e:"👨‍🍳", t:"Cook the whole Thanksgiving dinner"}, b:{e:"🍽️", t:"Wash every single dish after"} },
+    { a:{e:"🦃", t:"Ride a giant turkey to school"}, b:{e:"⛵", t:"Fly in a gravy boat"} },
+    { a:{e:"🍒", t:"Cranberry sauce on everything"}, b:{e:"🥣", t:"Gravy on everything, even dessert"} },
+    { a:{e:"🍗", t:"Be the turkey carver"}, b:{e:"🥧", t:"Be the official pie taster"} },
+    { a:{e:"🌳", t:"Thanksgiving in a treehouse"}, b:{e:"🏴‍☠️", t:"Thanksgiving on a pirate ship"} },
+    { a:{e:"🦃", t:"Only eat food shaped like turkeys"}, b:{e:"🟠", t:"Only eat food that's orange"} },
+    { a:{e:"🎤", t:"Sing a song before every bite"}, b:{e:"💃", t:"Do a silly dance before every bite"} },
+    { a:{e:"❄️", t:"A snowstorm on Thanksgiving"}, b:{e:"☀️", t:"A heatwave on Thanksgiving"} },
+    { a:{e:"🤖", t:"Invite a robot to dinner"}, b:{e:"🧙", t:"Invite a wizard to dinner"} },
+    { a:{e:"🍱", t:"Leftovers for a month"}, b:{e:"🍽️", t:"Cook a brand-new feast every day for a month"} }
+  ];
+
+  var MATCH_LINES = [
+    "You picked the same thing! Great minds snack alike.",
+    "Same pick! You two are on the same team.",
+    "Twinsies! That one was easy for you two.",
+    "Same brain, extra gravy. Nice match!"
+  ];
+  var DIFF_LINES = [
+    "Two turkeys, two tasty ideas!",
+    "Different picks, same table. That's the fun part!",
+    "You zigged, you zagged — and both sound yummy.",
+    "No match, but double the giggles!",
+    "Opposites! More pie for everyone.",
+    "Two great answers. Zero wrong ones!"
+  ];
+  var CONFETTI = ["🎉","⭐","🍂","🍁","🦃","🥧","🎃","✨"];
+
+  var order = [];
+  var roundIndex = 0; // 0-based
+  var matches = 0;
+  var results = []; // true = match
+  var phase = "dad"; // dad | kid | reveal
+  var dadPick = null; // 'a' or 'b' (display position)
+  var kidPick = null;
+  var current = null; // {first, second} display order
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { start: $("screen-start"), game: $("screen-game"), end: $("screen-end") };
+
+  function show(name){
+    screens.start.classList.toggle("active", name==="start");
+    screens.game.classList.toggle("active", name==="game");
+    screens.end.classList.toggle("active", name==="end");
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  function startGame(){
+    order = shuffle(QUESTIONS.map(function(_,i){return i;}));
+    roundIndex = 0;
+    matches = 0;
+    results = [];
+    show("game");
+    loadRound();
+  }
+
+  function loadRound(){
+    var q = QUESTIONS[order[roundIndex]];
+    // Randomize which choice shows first
+    if(Math.random() < 0.5){ current = { first:q.a, second:q.b, firstKey:"a", secondKey:"b" }; }
+    else { current = { first:q.b, second:q.a, firstKey:"b", secondKey:"a" }; }
+
+    dadPick = null; kidPick = null; phase = "dad";
+
+    $("emoji-a").textContent = current.first.e;
+    $("text-a").textContent = current.first.t;
+    $("emoji-b").textContent = current.second.e;
+    $("text-b").textContent = current.second.t;
+
+    resetChoice($("choice-a"));
+    resetChoice($("choice-b"));
+    $("choice-a").disabled = false;
+    $("choice-b").disabled = false;
+
+    $("pass-note").classList.remove("show");
+    $("reveal").classList.remove("show");
+
+    var banner = $("turn-banner");
+    banner.className = "turn dad";
+    $("turn-title").textContent = "👨 Dad's turn!";
+    $("turn-sub").textContent = "Tap the one YOU would pick.";
+
+    updateProgress();
+  }
+
+  function resetChoice(el){
+    el.classList.remove("picked-dad","picked-kid","picked-both","dim","show-tags");
+    var tags = el.querySelectorAll(".who-tag");
+    for(var i=0;i<tags.length;i++) tags[i].classList.remove("on");
+  }
+
+  function updateProgress(){
+    $("round-pill").textContent = "🦃 Round " + (roundIndex+1) + " of 12";
+    $("match-pill").textContent = "⭐ Matches: " + matches;
+    var pct = Math.round((roundIndex/12)*100);
+    $("bar-fill").style.width = pct + "%";
+    $("bar").setAttribute("aria-valuenow", String(roundIndex));
+  }
+
+  function onPick(which){ // 'a' = first card, 'b' = second card
+    if(phase === "reveal") return;
+    if(phase === "dad"){
+      dadPick = which;
+      phase = "kid";
+      // Hide dad's pick so the kid picks fresh — no peeking!
+      $("pass-note").classList.add("show");
+      var banner = $("turn-banner");
+      banner.className = "turn kid";
+      $("turn-title").textContent = "👧 Kid's turn!";
+      $("turn-sub").textContent = "Tap the one YOU would pick. No peeking at Dad's!";
+      window.scrollTo({top:0, behavior:"smooth"});
+    } else if(phase === "kid"){
+      kidPick = which;
+      phase = "reveal";
+      reveal();
+    }
+  }
+
+  function tagOn(cardId, who){
+    var el = $(cardId + "-" + who);
+    if(el) el.classList.add("on");
+  }
+
+  function reveal(){
+    $("pass-note").classList.remove("show");
+    var isMatch = dadPick === kidPick;
+    if(isMatch){ matches++; results.push(true); } else { results.push(false); }
+
+    var ca = $("choice-a"), cb = $("choice-b");
+    ca.classList.add("show-tags"); cb.classList.add("show-tags");
+    ca.disabled = true; cb.disabled = true;
+
+    // Tags: which card each person picked
+    if(dadPick === "a") tagOn("tag-a","dad"); else tagOn("tag-b","dad");
+    if(kidPick === "a") tagOn("tag-a","kid"); else tagOn("tag-b","kid");
+
+    // Card styling
+    if(isMatch){
+      var both = dadPick === "a" ? ca : cb;
+      var other = dadPick === "a" ? cb : ca;
+      both.classList.add("picked-both");
+      other.classList.add("dim");
+    } else {
+      var dadCard = dadPick === "a" ? ca : cb;
+      var kidCard = kidPick === "a" ? ca : cb;
+      dadCard.classList.add("picked-dad");
+      kidCard.classList.add("picked-kid");
+    }
+
+    var banner = $("turn-banner");
+    var title = $("reveal-title");
+    if(isMatch){
+      banner.className = "turn reveal-match";
+      $("turn-title").textContent = "🎉 It's a match!";
+      $("turn-sub").textContent = "You two picked the same thing!";
+      title.textContent = "MATCH! 🎉";
+      title.className = "match";
+      $("reveal-line").textContent = pick(MATCH_LINES);
+      launchConfetti();
+    } else {
+      banner.className = "turn reveal-diff";
+      $("turn-title").textContent = "🍂 Different picks!";
+      $("turn-sub").textContent = "Dad and Kid chose different things — silly!";
+      title.textContent = "Different! 🍂";
+      title.className = "diff";
+      $("reveal-line").textContent = pick(DIFF_LINES);
+    }
+
+    var dadText = dadPick === "a" ? current.first.t : current.second.t;
+    var kidText = kidPick === "a" ? current.first.t : current.second.t;
+    $("reveal-score").textContent = isMatch
+      ? "⭐ Matches so far: " + matches + "  •  You both chose: " + dadText
+      : "⭐ Matches so far: " + matches + "  •  Dad: " + dadText + "  •  Kid: " + kidText;
+
+    $("btn-next").textContent = roundIndex === 11 ? "See Our Verdict 🏆" : "Next ➜";
+    $("reveal").classList.add("show");
+    updateProgress();
+    // Nudge view to the reveal on small screens
+    setTimeout(function(){
+      $("reveal").scrollIntoView({behavior:"smooth", block:"nearest"});
+    }, 60);
+  }
+
+  function nextRound(){
+    if(roundIndex < 11){
+      roundIndex++;
+      loadRound();
+      window.scrollTo({top:0, behavior:"smooth"});
+    } else {
+      showEnd();
+    }
+  }
+
+  function verdictFor(m){
+    if(m >= 10) return { title:"Turkey Twins!", emoji:"🦃🦃", msg:"Wow! You two think exactly alike. Same brain, same snacks, extra gravy. Are you sure you're not secret twins?" };
+    if(m >= 7) return { title:"Gravy Gang", emoji:"🥣", msg:"You go together like turkey and gravy. You match on most things — and the different ones keep dinner interesting!" };
+    if(m >= 4) return { title:"Stuffing Squad", emoji:"🍞", msg:"A little same, a little different — just like good stuffing. A perfect mix of matchy and silly." };
+    return { title:"Pumpkin Rebels", emoji:"🎃", msg:"Totally different picks, and that's the best kind of fun. You two march to your own silly drumsticks!" };
+  }
+
+  function showEnd(){
+    var v = verdictFor(matches);
+    $("end-emoji").textContent = v.emoji;
+    $("end-title").textContent = v.title;
+    $("end-score").textContent = "⭐ You matched " + matches + " out of 12";
+    $("end-msg").textContent = v.msg;
+    var mini = "";
+    for(var i=0;i<results.length;i++){ mini += results[i] ? "⭐" : "🍂"; }
+    $("mini-matches").textContent = mini;
+    // Fill progress to full behind the scenes
+    $("bar-fill").style.width = "100%";
+    show("end");
+    if(matches >= 7) launchConfetti();
+  }
+
+  function launchConfetti(){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("confetti");
+    box.innerHTML = "";
+    for(var i=0;i<28;i++){
+      var s = document.createElement("span");
+      s.textContent = pick(CONFETTI);
+      s.style.left = (Math.random()*100) + "vw";
+      s.style.fontSize = (20 + Math.random()*18) + "px";
+      s.style.animationDuration = (1.4 + Math.random()*1.4) + "s";
+      s.style.animationDelay = (Math.random()*0.35) + "s";
+      box.appendChild(s);
+    }
+    setTimeout(function(){ box.innerHTML=""; }, 3400);
+  }
+
+  $("btn-start").addEventListener("click", startGame);
+  $("btn-again").addEventListener("click", startGame);
+  $("btn-next").addEventListener("click", nextRound);
+  $("choice-a").addEventListener("click", function(){ onPick("a"); });
+  $("choice-b").addEventListener("click", function(){ onPick("b"); });
+})();
+</script>
+</body>
+</html>
