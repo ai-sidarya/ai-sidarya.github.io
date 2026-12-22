@@ -6,6 +6,6 @@ def classify_log_message(message: str) -> str:
 		return "DEPENDENCY"
 	if any(keyword in text for keyword in ("compiler", "compilation", "syntax error", "compile error")):
 		return "COMPILER"
-	if any(keyword in text for keyword in ("network", "timeout", "connection refused", "server", "disk full")):
+	if any(keyword in text for keyword in ("network", "timeout", "connection refused", "server unavailable", "server unreachable", "server connection failed", "connection refused", "disk full")):
 		return "INFRASTRUCTURE"
 	return "UNKNOWN"
