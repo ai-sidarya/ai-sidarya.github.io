@@ -1,6 +1,7 @@
 from log_classifier import classify_log_message
 #python -m pytest -q --tb=no #run this to disable detailed assertion errors
 
+#Test cases for classify_log_message function - START
 def test_dependency_classification():
     message = "ERROR: dependency package XYZ not found"
 
@@ -112,3 +113,12 @@ def	test_keyword_with_numbers():
 	result = classify_log_message(message)
 
 	assert result == "DEPENDENCY"
+
+def test_false_positive_server():
+    message = "Application server started successfully"
+
+    result = classify_log_message(message)
+
+    assert result == "UNKNOWN"
+#Test cases for classify_log_message function - END
+
